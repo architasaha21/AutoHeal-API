@@ -1,3 +1,5 @@
+![AutoHeal-API](docs/banner.png)
+
 # AutoHeal-API
 
 Payment webhooks arrive messy, and target APIs change without warning. AutoHeal-API maps a webhook to the API contract, repairs field renames from the error response, and never lets an LLM change a value while repairing.
@@ -13,6 +15,14 @@ graph LR
   D -->|renames applied| X
   D -->|no fix| V
 ```
+
+## How it works
+
+![Payload Mapping](docs/gallery/01-payload-mapping.png)
+
+![Self-Healing](docs/gallery/02-self-healing-drift.png)
+
+![Safe Recovery](docs/gallery/03-safe-recovery.png)
 
 ## Design and guardrails
 - LangGraph state machine; two LLM agents with Pydantic structured outputs.
